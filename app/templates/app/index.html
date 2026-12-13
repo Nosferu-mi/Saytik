@@ -1,0 +1,183 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+
+
+<div class="jumbotron">
+    <div class="studio-main-logo">
+        <img src="{% static 'app/content/logo.png' %}"
+             alt="Логотип Art Studio">
+    </div>
+</div>
+
+<h1>Art Studio</h1>
+
+
+<div id="artCarousel"
+     class="carousel slide art-carousel"
+     data-ride="carousel"
+     data-interval="4000">
+
+    <ol class="carousel-indicators">
+        <li data-target="#artCarousel"
+            data-slide-to="0"
+            class="active"></li>
+
+        <li data-target="#artCarousel"
+            data-slide-to="1"></li>
+
+        <li data-target="#artCarousel"
+            data-slide-to="2"></li>
+    </ol>
+
+    <div class="carousel-inner" role="listbox">
+
+        <div class="item active">
+
+            <img src="{% static 'app/content/banner1.png' %}"
+                 alt="Портреты персонажей">
+
+            <div class="carousel-caption">
+                <h3>Портреты персонажей</h3>
+
+                <p>
+                    Индивидуальные цифровые портреты
+                    ваших любимых персонажей.
+                </p>
+
+                <a href="{% url 'contact' %}"
+                   class="btn btn-default">
+                    Подробнее
+                </a>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="{% static 'app/content/banner2.png' %}"
+                 alt="Цифровые иллюстрации">
+
+            <div class="carousel-caption">
+                <h3>Цифровые иллюстрации</h3>
+
+                <p>
+                    Художественные работы с персонажами,
+                    окружением и атмосферным освещением.
+                </p>
+
+                <a href="{% url 'about' %}"
+                   class="btn btn-default">
+                    Подробнее
+                </a>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="{% static 'app/content/banner3.jpg' %}"
+                 alt="Дизайн персонажей"> 
+
+            <div class="carousel-caption">
+                <h3>Дизайн персонажей</h3>
+
+                <p>
+                    Создание оригинальных персонажей,
+                    костюмов и референс-листов.
+                </p>
+
+                <a href="{% url 'blog' %}"
+                   class="btn btn-default">
+                    Читать далее
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <a class="left carousel-control"
+       href="#artCarousel"
+       role="button"
+       data-slide="prev">
+
+        <span class="glyphicon glyphicon-chevron-left"
+              aria-hidden="true"></span>
+
+        <span class="sr-only">Предыдущий</span>
+    </a>
+
+    <a class="right carousel-control"
+       href="#artCarousel"
+       role="button"
+       data-slide="next">
+
+        <span class="glyphicon glyphicon-chevron-right"
+              aria-hidden="true"></span>
+
+        <span class="sr-only">Следующий</span>
+    </a>
+
+</div>
+
+
+
+
+
+<div class="row">
+
+    <div class="col-md-4">
+        <h2>Портреты персонажей</h2>
+
+        <p>
+            Закажите уникальный портрет своего персонажа
+            в цифровом формате. Мы создаём портреты
+            по описаниям, фотографиям и референсам
+            с учётом ваших пожеланий.
+        </p>
+
+        <p>
+            <a class="btn btn-default" href="{% url 'contact' %}">
+                Подробнее &raquo;
+            </a>
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h2>Цифровые иллюстрации</h2>
+
+        <p>
+            Создаём художественные иллюстрации
+            различной сложности: от простых рисунков
+            до полноценных композиций с фоном,
+            освещением и детализированными персонажами.
+        </p>
+
+        <p>
+            <a class="btn btn-default" href="{% url 'contact' %}">
+                Подробнее &raquo;
+            </a>
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h2>Дизайн персонажей</h2>
+
+        <p>
+            Разрабатываем оригинальных персонажей
+            и референс-листы.
+            Поможем воплотить вашу идею
+            в уникальный художественный образ.
+        </p>
+
+        <p>
+            <a class="btn btn-default" href="{% url 'contact' %}">
+                Подробнее &raquo;
+            </a>
+        </p>
+    </div>
+
+</div>
+
+    {% endblock %}

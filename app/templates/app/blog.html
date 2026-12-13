@@ -1,0 +1,49 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="art-blog">
+
+    <h1>Блог Art Studio</h1>
+
+    <p class="blog-intro">
+        Новости художественной студии,
+        статьи о цифровом искусстве,
+        иллюстрациях и дизайне персонажей.
+    </p>
+
+    <hr />
+
+    {% for post in posts %}
+
+    <article class="blog-card">
+
+        <h2>{{ post.title }}</h2>
+
+        <p class="blog-date">
+            Дата публикации:
+            {{ post.posted|date:"d.m.Y" }}
+        </p>
+
+        <p class="blog-description">
+            {{ post.description|linebreaksbr }}
+        </p>
+
+        <a href="{% url 'blogpost' parametr=post.id %}"
+           class="btn btn-primary">
+            Читать далее
+        </a>
+
+    </article>
+
+    {% empty %}
+
+    <p>
+        Пока в блоге нет опубликованных статей.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

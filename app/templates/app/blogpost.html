@@ -1,0 +1,128 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="art-blog">
+
+    <article class="blog-card">
+
+        <h1>{{ post_1.title }}</h1>
+
+        <p class="blog-date">
+            Дата публикации:
+            {{ post_1.posted|date:"d.m.Y" }}
+        </p>
+
+        {% if post_1.author %}
+        <p class="blog-date">
+            Автор: {{ post_1.author.username }}
+        </p>
+        {% endif %}
+
+        <hr />
+
+
+
+        {% if post_1.image %}
+
+        <div class="blog-image">
+
+            <img src="{{ post_1.image.url }}"
+                 alt="Иллюстрация к статье {{ post_1.title }}"
+                 class="img-responsive blog-article-image">
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="blog-full-text">
+            {{ post_1.content|linebreaksbr }}
+        </div>
+
+        <hr />
+
+        <a href="{% url 'blog' %}"
+           class="btn btn-default">
+            Назад к блогу
+        </a>
+
+    </article>
+
+    <section class="blog-comments">
+
+        <h2>Комментарии ({{ comments|length }})</h2>
+
+        {% for comment in comments %}
+
+        <div class="art-comment">
+
+            <div class="art-comment-header">
+
+                <strong>
+                    {{ comment.author.username }}
+                </strong>
+
+                <span class="comment-date">
+                    {{ comment.date|date:"d.m.Y H:i" }}
+                </span>
+
+            </div>
+
+            <div class="comment-text">
+                {{ comment.text|linebreaksbr }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>
+            Пока комментариев нет.
+            Вы можете оставить первый комментарий!
+        </p>
+
+        {% endfor %}
+
+        <hr />
+
+        {% if user.is_authenticated %}
+
+        <h3>Добавить комментарий</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Отправить комментарий
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-info">
+
+            <p>
+                Для добавления комментария
+                необходимо войти в аккаунт.
+            </p>
+
+            <a href="{% url 'login' %}?next={{ request.path|urlencode }}"
+               class="btn btn-primary">
+                Войти
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

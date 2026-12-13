@@ -1,0 +1,147 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Обратная связь</h2>
+
+    {% if form != None %}
+
+    <h3>Оставьте отзыв о нашем сайте</h3>
+
+    <p>
+        Оцените удобство сайта Art Studio,
+        расскажите, какие художественные услуги
+        вас интересуют, и оставьте свои пожелания.
+    </p>
+
+    <hr />
+
+    <form method="POST" action="{% url 'pool' %}">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button type="submit"
+                id="feedback-submit"
+                class="btn btn-primary">
+            Отправить отзыв
+        </button>
+
+
+    </form>
+
+    {% else %}
+
+    <div class="alert alert-success">
+        <h3>Спасибо за ваш отзыв!</h3>
+        <p>
+            Ваши ответы успешно получены.
+            Благодарим за помощь в развитии Art Studio!
+        </p>
+    </div>
+
+    <h3>Ваши ответы:</h3>
+
+    <ul class="list-group">
+
+        <li class="list-group-item">
+            <strong>Имя:</strong>
+            {{ data.name }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Электронная почта:</strong>
+            {{ data.email }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Оценка дизайна:</strong>
+            {{ data.design_score }} из 10
+        </li>
+
+        <li class="list-group-item">
+            <strong>Удобство сайта:</strong>
+            {{ data.navigation }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Интересующая услуга:</strong>
+            {{ data.interest }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Желаемые улучшения:</strong>
+            {{ data.improvements }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Подписка на новости:</strong>
+            {{ data.subscribe }}
+        </li>
+
+        <li class="list-group-item">
+            <strong>Пожелания:</strong>
+            {{ data.wishes|linebreaksbr }}
+        </li>
+
+    </ul>
+
+    <a href="{% url 'pool' %}" class="btn btn-primary">
+        Оставить ещё один отзыв
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+$(document).ready(function () {
+
+        var button = $('#feedback-submit');
+        var originalColor = button.css('color');
+
+        button.mouseover(function () {
+            button.css('color', '#FFD700');
+        });
+
+        button.mouseout(function () {
+            button.css('color', originalColor);
+        });
+
+        var fields = $(
+            '#id_name, ' +
+            '#id_email, ' +
+            '#id_design_score, ' +
+            '#id_interest, ' +
+            '#id_wishes'
+        );
+
+        fields.each(function () {
+
+            var field = $(this);
+            var originalBackground = field.css('background-color');
+
+            field.focus(function () {
+                field.css('background-color', '#D9F0FF');
+            });
+
+            field.blur(function () {
+                field.css('background-color', originalBackground);
+            });
+
+        });
+
+});
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,101 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Полезные ресурсы</h2>
+
+<p>
+    На этой странице представлены интернет-ресурсы,
+    посвящённые цифровому искусству, иллюстрациям
+    и дизайну персонажей.
+</p>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-4">
+        <h3>DeviantArt</h3>
+
+        <a href="https://www.deviantart.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="{% static 'app/content/deviantart.png' %}"
+                 alt="DeviantArt"
+                 style="width: 150px; height: 110px; object-fit: contain;">
+        </a>
+
+        <p>
+            DeviantArt – платформа для публикации
+            художественных работ, общения с художниками
+            и знакомства с цифровым искусством.
+        </p>
+
+        <p>
+            <a href="https://www.deviantart.com"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Перейти на сайт
+            </a>
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3>ArtStation</h3>
+
+        <a href="https://www.artstation.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="{% static 'app/content/artstation.png' %}"
+                 alt="ArtStation"
+                 style="width: 150px; height: 110px; object-fit: contain;">
+        </a>
+
+        <p>
+            ArtStation – профессиональная платформа
+            для демонстрации цифровых иллюстраций,
+            концепт-арта и портфолио художников.
+        </p>
+
+        <p>
+            <a href="https://www.artstation.com"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Перейти на сайт
+            </a>
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3>Behance</h3>
+
+        <a href="https://www.behance.net"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="{% static 'app/content/behance.png' %}"
+                 alt="Behance"
+                 style="width: 150px; height: 110px; object-fit: contain;">
+        </a>
+
+        <p>
+            Behance – онлайн-платформа для публикации
+            творческих проектов, работ дизайнеров,
+            иллюстраторов и цифровых художников.
+        </p>
+
+        <p>
+            <a href="https://www.behance.net"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Перейти на сайт
+            </a>
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

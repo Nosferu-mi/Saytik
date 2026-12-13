@@ -1,0 +1,66 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="art-blog">
+
+    <h1>Видео Art Studio</h1>
+
+    <p class="blog-intro">
+        Видеоматериалы о создании цифровых
+        иллюстраций и дизайне персонажей.
+    </p>
+
+    <div class="art-video-card">
+
+        <h2>Процесс рисования персонажа</h2>
+
+        <p>
+            В этом видео показаны основные этапы
+            создания цифрового рисунка персонажа.
+        </p>
+
+
+        <video controls
+               preload="metadata"
+               playsinline
+               poster="{{ media_url }}poster1.png">
+
+            <source src="{% url 'serve_video' filename='video1.mp4' %}"
+                    type="video/mp4">
+
+            Ваш браузер не поддерживает воспроизведение видео.
+
+        </video>
+
+
+    </div>
+
+    <div class="art-video-card">
+
+        <h2>Раскрашивание иллюстрации</h2>
+
+        <p>
+            Видеозапись процесса подбора цветов,
+            создания теней и проработки деталей.
+        </p>
+
+
+        <video controls
+               preload="metadata"
+               playsinline
+               poster="{{ media_url }}poster2.png">
+
+            <source src="{% url 'serve_video' filename='video2.mp4' %}"
+                    type="video/mp4">
+
+            Ваш браузер не поддерживает воспроизведение видео.
+
+        </video>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,489 @@
+body {
+    padding-top: 70px;
+    padding-bottom: 20px;
+    background-color: #F8F5FC;
+    color: #2f4f6f;
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+}
+
+.body-content {
+    background-color: rgba(255, 255, 255, 0.92);
+    padding: 20px 30px 30px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(150, 190, 220, 0.25);
+    position: relative;
+    z-index: 2;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 70px;
+    bottom: 0;
+    width: 220px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.85;
+    z-index: 0;
+}
+
+body::before {
+    left: 0;
+    background-image: url('sakura_left.png');
+}
+
+body::after {
+    right: 0;
+    background-image: url('sakura_right.png');
+}
+
+.container.body-content {
+    position: relative;
+    z-index: 2;
+}
+
+.navbar {
+    background: linear-gradient(to right, #cfefff, #9fd8f6) !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(120, 170, 210, 0.25);
+}
+
+.navbar-inverse .navbar-brand,
+.navbar-inverse .navbar-nav > li > a {
+    color: #1f4f7f !important;
+    font-weight: 600;
+}
+
+    .navbar-inverse .navbar-nav > li > a:hover,
+    .navbar-inverse .navbar-brand:hover {
+        color: #ffffff !important;
+        background-color: rgba(90, 170, 220, 0.35) !important;
+        border-radius: 6px;
+    }
+
+.navbar-brand img {
+    height: 34px;
+    width: auto;
+    margin-right: 8px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.jumbotron {
+    background: linear-gradient(to bottom right, #eef9ff, #d8efff);
+    border-radius: 16px;
+    color: #2d5676;
+    box-shadow: 0 0 15px rgba(160, 200, 230, 0.2);
+}
+
+    .jumbotron h1 {
+        color: #2a5f8f;
+        font-weight: 600;
+    }
+
+h1, h2, h3, h4 {
+    color: #2f6d9d;
+}
+
+p, li {
+    color: #3d5f7f;
+}
+
+.btn-primary {
+    background-color: #79c7f2;
+    border-color: #79c7f2;
+    color: white;
+    border-radius: 8px;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #5fb7e8;
+        border-color: #5fb7e8;
+        color: white;
+    }
+
+.btn-default {
+    background-color: #e8f6ff;
+    border-color: #b9ddf2;
+    color: #2f6d9d;
+    border-radius: 8px;
+}
+
+    .btn-default:hover,
+    .btn-default:focus {
+        background-color: #d8efff;
+        border-color: #9fd3ef;
+        color: #235d89;
+    }
+
+hr {
+    border-top: 1px solid #cfe5f4;
+}
+
+footer {
+    color: #4d7392;
+}
+
+input,
+textarea,
+select {
+    border-radius: 8px !important;
+    border: 1px solid #b8dcee !important;
+    box-shadow: none !important;
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #7dc8ef !important;
+        box-shadow: 0 0 8px rgba(125, 200, 239, 0.35) !important;
+    }
+
+.list-group-item {
+    border: 1px solid #d7ebf7;
+    color: #3b5f7d;
+}
+
+.alert-success {
+    background-color: #e9f9ff;
+    border-color: #bfe8f7;
+    color: #2f6d8a;
+}
+
+.alert-danger {
+    background-color: #fff0f3;
+    border-color: #f2c7d0;
+    color: #a54d61;
+}
+.navbar-inverse .navbar-nav > li > a {
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 1400px) {
+    body::before,
+    body::after {
+        width: 160px;
+    }
+}
+
+@media (max-width: 1100px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+
+    .body-content {
+        padding: 20px;
+    }
+}
+
+
+
+.studio-main-logo {
+    text-align: center;
+    margin: 10px auto 25px;
+}
+
+    .studio-main-logo img {
+        display: block;
+        width: 220px;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(100, 170, 220, 0.2);
+    }
+
+.jumbotron h1 {
+    text-align: center;
+}
+
+
+.art-blog {
+    padding: 20px 10px;
+}
+
+    .art-blog h1 {
+        color: #32668B;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+.blog-intro {
+    font-size: 18px;
+    color: #557C99;
+    margin-bottom: 30px;
+}
+
+.blog-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CDE4F4;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(100, 160, 200, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+    .blog-card:hover {
+        box-shadow: 0 8px 25px rgba(100, 160, 200, 0.22);
+    }
+
+    .blog-card h2 {
+        color: #32668B;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+.blog-date {
+    color: #7294AC;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.blog-description {
+    color: #456B86;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.blog-full-text {
+    color: #456B86;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.blog-card .btn {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .blog-card {
+        padding: 18px;
+    }
+
+    .art-blog {
+        padding: 10px 0;
+    }
+}
+
+
+
+.blog-comments {
+    margin-top: 35px;
+    padding: 20px;
+    background-color: #F4FAFF;
+    border: 1px solid #D4EAF7;
+    border-radius: 15px;
+}
+
+    .blog-comments h2,
+    .blog-comments h3 {
+        color: #32668B;
+        margin-bottom: 20px;
+    }
+
+.art-comment {
+    background-color: #FFFFFF;
+    border: 1px solid #CDE4F4;
+    border-left: 4px solid #79C7F2;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(100, 160, 200, 0.1);
+}
+
+.art-comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+    .art-comment-header strong {
+        color: #32668B;
+        font-size: 15px;
+    }
+
+.comment-date {
+    color: #829FB2;
+    font-size: 13px;
+}
+
+.comment-text {
+    color: #456B86;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.blog-comments textarea {
+    width: 100%;
+    border: 1px solid #B8DCEE;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #FFFFFF;
+}
+
+    .blog-comments textarea:focus {
+        border-color: #79C7F2;
+        background-color: #F0FAFF;
+    }
+
+.blog-comments .btn-primary {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .art-comment-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .blog-comments {
+        padding: 15px;
+    }
+}
+
+
+
+.art-carousel {
+    max-width: 100%;
+    margin: 30px auto 40px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #CDE4F4;
+    box-shadow: 0 6px 20px rgba(100, 160, 200, 0.18);
+}
+
+    .art-carousel .carousel-inner > .item > img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        object-position: center;
+        background-color: #E5F5FF;
+    }
+
+    .art-carousel .carousel-caption {
+        background-color: rgba(31, 69, 105, 0.72);
+        border-radius: 12px;
+        padding: 15px 20px 25px;
+        bottom: 25px;
+        text-shadow: none;
+    }
+
+        .art-carousel .carousel-caption h3 {
+            color: #FFFFFF;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .art-carousel .carousel-caption p {
+            color: #F1F9FF;
+            font-size: 15px;
+        }
+
+    .art-carousel .carousel-control {
+        width: 10%;
+        opacity: 0.7;
+    }
+
+        .art-carousel .carousel-control:hover {
+            opacity: 1;
+        }
+
+    .art-carousel .carousel-indicators {
+        bottom: 0;
+    }
+
+        .art-carousel .carousel-indicators li {
+            border-color: #FFFFFF;
+        }
+
+        .art-carousel .carousel-indicators .active {
+            background-color: #FFFFFF;
+        }
+
+@media (max-width: 768px) {
+    .art-carousel .carousel-inner > .item > img {
+        height: 260px;
+    }
+
+    .art-carousel .carousel-caption {
+        bottom: 20px;
+        padding: 10px 12px 20px;
+    }
+
+        .art-carousel .carousel-caption h3 {
+            font-size: 18px;
+        }
+
+        .art-carousel .carousel-caption p {
+            font-size: 12px;
+        }
+}
+
+
+
+.blog-image {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.blog-article-image {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+    border: 1px solid #CDE4F4;
+    box-shadow: 0 5px 15px rgba(100, 160, 200, 0.15);
+}
+
+
+
+.art-video-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CDE4F4;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(100, 160, 200, 0.12);
+}
+
+    .art-video-card h2 {
+        color: #32668B;
+        margin-bottom: 15px;
+    }
+
+    .art-video-card p {
+        color: #456B86;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .art-video-card video {
+        display: block;
+        width: 100%;
+        max-height: 450px;
+        margin-top: 20px;
+        border-radius: 12px;
+        background-color: #152B42;
+    }
+
+@media (max-width: 768px) {
+    .art-video-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,47 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="art-blog">
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+
+            <div class="blog-card">
+
+                <h1>Добавление статьи</h1>
+
+                <p>
+                    Заполните информацию о новой
+                    публикации Art Studio.
+                </p>
+
+                <hr />
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Опубликовать статью
+                    </button>
+
+                    <a href="{% url 'blog' %}"
+                       class="btn btn-default">
+                        Отмена
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

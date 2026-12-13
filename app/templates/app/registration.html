@@ -1,0 +1,45 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-6 col-md-offset-3">
+
+        <h2>Регистрация в Art Studio</h2>
+
+        <p>
+            Создайте учётную запись, чтобы пользоваться
+            возможностями нашего сайта и в дальнейшем
+            оформлять заказы на цифровые рисунки.
+        </p>
+
+        <hr />
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ regform.as_p }}
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Зарегистрироваться
+            </button>
+
+        </form>
+
+        <hr />
+
+        <p>
+            Уже зарегистрированы?
+            <a href="{% url 'login' %}">
+                Войти в аккаунт
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
